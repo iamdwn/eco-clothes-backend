@@ -59,8 +59,13 @@ public partial class EcoClothesContext : DbContext
     }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseMySql("server=database.hdang09.me;database=eco_clothes_schema;uid=root;pwd=my-secret-pw", ServerVersion.Parse("9.0.1-mysql"));
+    {
+        if (optionsBuilder.IsConfigured) return;
+
+        var connectionString = Environment.GetEnvironmentVariable("ConnectionStrings__DefaultConnection")
+            ?? throw new InvalidOperationException("ConnectionStrings__DefaultConnection is not set.");
+        optionsBuilder.UseMySql(connectionString, ServerVersion.Parse("9.0.1-mysql"));
+    }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

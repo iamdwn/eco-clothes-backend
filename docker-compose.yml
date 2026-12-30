@@ -9,6 +9,7 @@ services:
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       - ASPNETCORE_HTTP_PORTS=8080
+      - ConnectionStrings__DefaultConnection=${ECO_DB_CONNECTION:-}
     ports:
       - "8080"  # Exposing port
     volumes:
@@ -23,6 +24,11 @@ services:
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       - ASPNETCORE_HTTP_PORTS=8080
+      - ConnectionStrings__DefaultConnection=${IDENTITY_DB_CONNECTION:-}
+      - RabbitMQ__Password=${RABBITMQ_PASSWORD:-}
+      - Authenticate__Jwt__SecretKey=${JWT_SECRET_KEY:-}
+      - Authenticate__Google__ClientSecret=${GOOGLE_CLIENT_SECRET:-}
+      - Smtp__Password=${SMTP_PASSWORD:-}
     ports:
       - "8080"  # Exposing port
     volumes:
@@ -37,6 +43,8 @@ services:
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       - ASPNETCORE_HTTP_PORTS=8080
+      - ConnectionStrings__DefaultConnection=${ECO_DB_CONNECTION:-}
+      - RabbitMQ__Password=${RABBITMQ_PASSWORD:-}
     ports:
       - "8080"  # Exposing port
     volumes:
@@ -51,6 +59,13 @@ services:
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       - ASPNETCORE_HTTP_PORTS=8080
+      - ConnectionStrings__DefaultConnection=${ECO_DB_CONNECTION:-}
+      - RabbitMQ__Password=${RABBITMQ_PASSWORD:-}
+      - Payment__PayOs__APIKey=${PAYOS_API_KEY:-}
+      - Payment__PayOs__ChecksumKey=${PAYOS_CHECKSUM_KEY:-}
+      - Payment__VNPay__HashSecret=${VNPAY_HASH_SECRET:-}
+      - Payment__Momo__SecretKey=${MOMO_SECRET_KEY:-}
+      - Payment__Momo__AccessKey=${MOMO_ACCESS_KEY:-}
     ports:
       - "8080"  # Exposing port
     volumes:
@@ -65,6 +80,8 @@ services:
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       - ASPNETCORE_HTTP_PORTS=8080
+      - ConnectionStrings__DefaultConnection=${ECO_DB_CONNECTION:-}
+      - RabbitMQ__Password=${RABBITMQ_PASSWORD:-}
     ports:
       - "8080"  # Exposing port
     volumes:
@@ -79,6 +96,8 @@ services:
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       - ASPNETCORE_HTTP_PORTS=8080
+      - ConnectionStrings__DefaultConnection=${ECO_DB_CONNECTION:-}
+      - RabbitMQ__Password=${RABBITMQ_PASSWORD:-}
     ports:
       - "8080"  # Exposing port
     volumes:
@@ -93,6 +112,9 @@ services:
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       - ASPNETCORE_HTTP_PORTS=8080
+      - ConnectionStrings__DefaultConnection=${ECO_DB_CONNECTION:-}
+      - Authenticate__Jwt__SecretKey=${JWT_SECRET_KEY:-}
+      - Authenticate__Google__ClientSecret=${GOOGLE_CLIENT_SECRET:-}
     ports:
       - "8080"  # Exposing port
     volumes:
